@@ -1,0 +1,338 @@
+{
+  "ai": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "max_tokens": 8192,
+    "throttle_sec": 0,
+    "languages": [
+      "en"
+    ],
+    "analysis_concurrency": 4,
+    "enrichment_concurrency": 3
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "tech-news",
+    "profile_settings": {
+      "unity-gamedev": {
+        "threshold": 5.0,
+        "topic_dedup": true
+      },
+      "mobile-games": {
+        "threshold": 5.0,
+        "topic_dedup": true
+      },
+      "ai-game-tools": {
+        "threshold": 5.0,
+        "topic_dedup": true
+      },
+      "tech-news": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      }
+    }
+  },
+  "sources": {
+    "github": [],
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 30,
+      "min_score": 150,
+      "category": "tech",
+      "profile": [
+        "tech-news",
+        "unity-gamedev",
+        "ai-game-tools"
+      ]
+    },
+    "rss": [
+      {
+        "name": "Unity Blog",
+        "url": "https://unity.com/blog/rss",
+        "enabled": true,
+        "category": "gamedev",
+        "profile": [
+          "unity-gamedev",
+          "mobile-games",
+          "ai-game-tools"
+        ],
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Unity LTS Releases",
+        "url": "https://unity.com/releases/editor/lts-releases.xml",
+        "enabled": true,
+        "category": "gamedev",
+        "profile": "unity-gamedev"
+      },
+      {
+        "name": "Game Developer",
+        "url": "https://www.gamedeveloper.com/rss.xml",
+        "enabled": true,
+        "category": "gamedev",
+        "profile": [
+          "unity-gamedev",
+          "mobile-games",
+          "ai-game-tools"
+        ],
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "GameFromScratch",
+        "url": "https://gamefromscratch.com/feed/",
+        "enabled": true,
+        "category": "gamedev",
+        "profile": [
+          "unity-gamedev",
+          "ai-game-tools"
+        ]
+      },
+      {
+        "name": "80 Level",
+        "url": "https://80.lv/feed",
+        "enabled": true,
+        "category": "gamedev",
+        "profile": [
+          "unity-gamedev",
+          "ai-game-tools"
+        ],
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "PocketGamer.biz",
+        "url": "https://www.pocketgamer.biz/index.rss",
+        "enabled": true,
+        "category": "mobile",
+        "profile": [
+          "mobile-games",
+          "ai-game-tools"
+        ]
+      },
+      {
+        "name": "GamesIndustry.biz",
+        "url": "https://www.gamesindustry.biz/feed",
+        "enabled": true,
+        "category": "mobile",
+        "profile": [
+          "unity-gamedev",
+          "mobile-games",
+          "ai-game-tools"
+        ],
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Game World Observer",
+        "url": "https://gameworldobserver.com/feed",
+        "enabled": true,
+        "category": "mobile",
+        "profile": [
+          "unity-gamedev",
+          "mobile-games",
+          "ai-game-tools"
+        ],
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Deconstructor of Fun",
+        "url": "https://www.deconstructoroffun.com/blog?format=rss",
+        "enabled": true,
+        "category": "mobile",
+        "profile": "mobile-games"
+      },
+      {
+        "name": "Naavik",
+        "url": "https://naavik.co/feed/",
+        "enabled": true,
+        "category": "mobile",
+        "profile": [
+          "mobile-games",
+          "ai-game-tools"
+        ]
+      },
+      {
+        "name": "GamesBeat",
+        "url": "https://gamesbeat.com/feed/",
+        "enabled": true,
+        "category": "mobile",
+        "profile": [
+          "unity-gamedev",
+          "mobile-games",
+          "ai-game-tools"
+        ],
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Apple Developer News",
+        "url": "https://developer.apple.com/news/rss/news.rss",
+        "enabled": true,
+        "category": "mobile",
+        "profile": "mobile-games"
+      },
+      {
+        "name": "Android Developers Blog",
+        "url": "https://developer.android.com/blog/atom.xml",
+        "enabled": true,
+        "category": "mobile",
+        "profile": [
+          "unity-gamedev",
+          "mobile-games",
+          "ai-game-tools"
+        ]
+      },
+      {
+        "name": "Hacker News Articles",
+        "url": "https://hnrss.org/frontpage?points=150",
+        "enabled": true,
+        "category": "tech",
+        "profile": [
+          "tech-news",
+          "unity-gamedev",
+          "ai-game-tools"
+        ],
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "AI and Games",
+        "url": "https://www.aiandgames.com/feed",
+        "enabled": true,
+        "category": "ai-game",
+        "profile": "ai-game-tools"
+      }
+    ],
+    "reddit": {
+      "enabled": false,
+      "subreddits": [
+        {
+          "subreddit": "gamedev",
+          "enabled": true,
+          "sort": "top",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 50,
+          "category": "gamedev",
+          "profile": [
+            "unity-gamedev",
+            "mobile-games",
+            "ai-game-tools"
+          ]
+        },
+        {
+          "subreddit": "Unity3D",
+          "enabled": true,
+          "sort": "top",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 50,
+          "category": "gamedev",
+          "profile": [
+            "unity-gamedev",
+            "ai-game-tools"
+          ]
+        },
+        {
+          "subreddit": "IndieDev",
+          "enabled": true,
+          "sort": "top",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 100,
+          "category": "gamedev",
+          "profile": [
+            "unity-gamedev",
+            "ai-game-tools"
+          ]
+        }
+      ],
+      "users": [],
+      "fetch_comments": 5
+    },
+    "telegram": {
+      "enabled": false,
+      "channels": []
+    },
+    "google_news": {
+      "enabled": true,
+      "query": "(\"generative AI\" OR \"AI tool\" OR \"AI agent\") (\"game development\" OR \"game developers\" OR \"Unity engine\" OR \"game studio\") when:1d",
+      "language": "en",
+      "country": "US",
+      "max_results": 15,
+      "category": "ai-game",
+      "profile": [
+        "ai-game-tools",
+        "mobile-games"
+      ]
+    }
+  },
+  "collection": {
+    "time_window_hours": 24
+  },
+  "digest": {
+    "max_items": 15,
+    "profile_order": [
+      "unity-gamedev",
+      "mobile-games",
+      "ai-game-tools",
+      "tech-news"
+    ],
+    "group_by": "profile",
+    "category_groups": {
+      "unity": {
+        "name": "Unity & Game Dev",
+        "limit": 5,
+        "categories": [
+          "unity-gamedev"
+        ]
+      },
+      "mobile": {
+        "name": "Mobile Games",
+        "limit": 4,
+        "categories": [
+          "mobile-games"
+        ]
+      },
+      "ai": {
+        "name": "AI Tools for Games",
+        "limit": 4,
+        "categories": [
+          "ai-game-tools"
+        ]
+      },
+      "tech": {
+        "name": "HN Tech News",
+        "limit": 5,
+        "categories": [
+          "tech-news"
+        ]
+      }
+    },
+    "default_group": "other",
+    "default_group_limit": 2
+  },
+  "webhook": {
+    "enabled": true,
+    "url_env": "HORIZON_WEBHOOK_URL",
+    "delivery": "summary_and_items",
+    "overview_position": "first",
+    "platform": "discord",
+    "layout": "markdown",
+    "fallback_layout": "markdown",
+    "languages": [
+      "en"
+    ],
+    "request_body": {
+      "username": "Horizon Daily",
+      "allowed_mentions": {
+        "parse": []
+      },
+      "embeds": [
+        {
+          "title": "#{message_title?limit=250&split= }",
+          "description": "#{summary?limit=4000&split=\n}",
+          "color": 5793266
+        }
+      ]
+    },
+    "headers": ""
+  }
+}

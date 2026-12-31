@@ -1,0 +1,65 @@
+name: Daily Digest
+
+on:
+  schedule:
+    # 00:03 UTC = 07:03 Asia/Ho_Chi_Minh. Kept just after 00:00 UTC because the
+    # top of the hour is GitHub's busiest slot, and because Horizon dates each
+    # digest by the UTC day on which collection starts.
+    - cron: '3 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+      NO_COLOR: '1'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # Past digests let Horizon link follow-up stories to earlier coverage.
+      - name: Restore past digests
+        uses: actions/cache@v4
+        with:
+          path: data/summaries
+          key: summaries-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: summaries-
+
+      - name: Run Horizon
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          HORIZON_WEBHOOK_URL: ${{ secrets.HORIZON_WEBHOOK_URL }}
+        run: |
+          set -o pipefail
+          for name in ANTHROPIC_API_KEY HORIZON_WEBHOOK_URL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Repository secret $name is missing"
+              exit 1
+            fi
+          done
+          uv run --no-sync horizon --config data/config.daily.json --hours 24 | tee horizon.log
+          # Horizon exits 0 when delivery fails, so check the delivery line here.
+          if grep -Eq 'Webhook ([0-9]+)/\1( |$)' horizon.log; then
+            echo "Digest delivered"
+          else
+            echo "::error::Digest was not fully delivered to Discord"
+            exit 1
+          fi
