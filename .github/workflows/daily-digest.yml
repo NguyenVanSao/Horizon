@@ -55,8 +55,9 @@ jobs:
               exit 1
             fi
           done
-          uv run --no-sync horizon --config data/config.daily.json --hours 24 | tee horizon.log
-          # Horizon exits 0 when delivery fails, so compare the sent/total counts here.
+          uv run --no-sync horizon --config data/config.daily.json --hours 24 2>&1 | tee horizon.log
+          # Horizon reports on stderr and exits 0 when delivery fails, so capture both
+          # streams and compare the sent/total counts here.
           uv run --no-sync python - <<'PY'
           import re, sys
           log = open("horizon.log", encoding="utf-8", errors="replace").read()
